@@ -178,14 +178,16 @@ qi_missions_1 = {
 		position = 8
 		required_missions = {  }
 		provinces_to_highlight = {
-			province_id = 4263   # 临淄
-			province_id = 4262   # 泰山-牟
-			province_id = 4313   # 平陆-汶上县
-			province_id = 4281   # 掖县
-			province_id = 4288   # 东牟-芝罘山
-			#province_id = 4289   # 莱山区
-			province_id = 4289   # 成山头
-			province_id = 4292   # 琅琊
+			OR = {
+				province_id = 4263   # 临淄
+				province_id = 4262   # 泰山-牟
+				province_id = 4313   # 平陆-汶上县
+				province_id = 4281   # 掖县
+				province_id = 4288   # 东牟-芝罘山
+				#province_id = 4289   # 莱山区
+				province_id = 4289   # 成山头
+				province_id = 4292   # 琅琊
+			}
 		}
 		trigger = {
 			4263 = {
@@ -205,10 +207,6 @@ qi_missions_1 = {
 				has_temple_building = yes
 			}
 			4288 = {
-				owned_by = ROOT
-				has_temple_building = yes
-			}
-			4263 = {
 				owned_by = ROOT
 				has_temple_building = yes
 			}
@@ -485,7 +483,7 @@ qi_missions_3 = {
 		#position = 1
 		provinces_to_highlight = { }
 		trigger = {
-			land_maintenance = 1
+			army_professionalism = 0.05
 			army_size_percentage = 1
 		}
 		effect = {
@@ -553,37 +551,11 @@ qi_missions_3 = {
 		}
 	}
 	
-	# 齐地长城
-	qi_mission_18_qidichangcheng = {
-		icon = missions_china_temple
-		#position = 2
-		required_missions = { qi_mission_20_zhengfajuguo }
-		provinces_to_highlight = {
-
-		}
-		trigger = {
-			all_owned_province = {
-				NOT = { has_port = yes }
-				is_core = ROOT
-				any_neighbor_province = {
-					NOT = { owned_by = ROOT }
-				}
-				fort_level = 1
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = qi_qidichangcheng
-				duration = -1
-			}
-		}
-	}
-
 	# 东抵到海
 	qi_mission_21_dongdidaohai = {
 		icon = missions_china_ship
 		#position = 5
-		required_missions = { qi_mission_18_qidichangcheng }
+		required_missions = { qi_mission_20_zhengfajuguo }
 		provinces_to_highlight = { area = langya_area }
 		trigger = {
 			langya_area = { type = all owned_by = ROOT }
@@ -593,12 +565,75 @@ qi_missions_3 = {
 			add_mil_power = 100
 		}
 	}
+	
+	# 齐地长城
+	qi_mission_18_qidichangcheng = {
+		icon = missions_china_temple
+		#position = 2
+		required_missions = { qi_mission_21_dongdidaohai }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4292
+				province_id = 4283
+				province_id = 5312
+				province_id = 4304
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { fort_level = 1 }
+			}
+		}
+		trigger = {
+			4292 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+			4283 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+			5312 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+			4304 = {
+				owned_by = ROOT
+				fort_level = 1
+			}
+		}
+		effect = {
+			4292 = {
+				add_province_modifier = {
+					name = qi_qidichangcheng
+					duration = -1
+				}
+			}
+			4283 = {
+				add_province_modifier = {
+					name = qi_qidichangcheng
+					duration = -1
+				}
+			}
+			5312 = {
+				add_province_modifier = {
+					name = qi_qidichangcheng
+					duration = -1
+				}
+			}
+			4304 = {
+				add_province_modifier = {
+					name = qi_qidichangcheng
+					duration = -1
+				}
+			}
+		}
+	}
 
 	# 疏浚海港
 	qi_mission_22_shujunhaigang = {
 		icon = missions_china_shipyard
 		#position = 6
-		required_missions = { qi_mission_21_dongdidaohai }
+		required_missions = { qi_mission_18_qidichangcheng }
 		provinces_to_highlight = { }
 		trigger = {
 			full_idea_group = logistic_ideas
@@ -733,22 +768,79 @@ qi_missions_4 = {
 	potential = { tag = QII }
 
 	has_country_shield = yes
+	
+	qi_mission_25_jiatumieyan = {
+		icon = missions_china_army
+		position = 5
+		required_missions = { qi_mission_21_dongdidaohai }
+		provinces_to_highlight = { }
+		trigger = {
+			OR = {
+				prestige = 25
+				AND = {
+					liaoxi_area_western = { 
+						type = all 
+						NOT = { owned_by = YAN }
+					}
+					liaoxi_area = { 
+						type = all 
+						NOT = { owned_by = YAN }
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					AND = {
+						liaoxi_area_western = { 
+							type = all 
+							NOT = { owned_by = YAN }
+						}
+						liaoxi_area = { 
+							type = all 
+							NOT = { owned_by = YAN }
+						}
+					}
+				}
+				liaoxi_area_western = { add_permanent_claim = ROOT }
+				liaoxi_area = { add_permanent_claim = ROOT }
+			}
+			else = {
+				YAN = {
+					country_event = { id = china.347 }
+				}
+			}
+		}
+	}
+	
 	# 再斩令支
 	qi_mission_25_zaizhanlingzhi = {
 		icon = missions_china_horseman
 		position = 6
-		required_missions = { qi_mission_21_dongdidaohai }
-		provinces_to_highlight = { area = liaoxi_area_western }
+		required_missions = { qi_mission_25_jiatumieyan }
+		provinces_to_highlight = {
+			OR = {
+				area = liaoxi_area_western 
+				area = liaoxi_area
+			}
+		}
 		trigger = {
 			OR = {
+				has_country_flag = qi_yan_gave_passage
 				liaoxi_area_western = { 
 					type = all 
 					country_or_non_sovereign_subject_holds = ROOT 
 				}
 			}
+			liaoxi_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
 		}
 		effect = {
-			liaoxi_area = { add_permanent_claim = ROOT }
+			dangun_gojoseon_region = { add_permanent_claim = ROOT }
+			cholbon_area = { add_permanent_claim = ROOT }
 		}
 	}
 
@@ -757,13 +849,15 @@ qi_missions_4 = {
 		icon = missions_china_nomad
 		#position = 10
 		required_missions = { qi_mission_25_zaizhanlingzhi }
-		provinces_to_highlight = { area = liaoxi_area }
+		provinces_to_highlight = { OR = { area = cholbon_area region = dangun_gojoseon_region } }
 		trigger = {
-			OR = {
-				liaoxi_area = { 
-					type = all 
-					country_or_non_sovereign_subject_holds = ROOT 
-				}
+			dangun_gojoseon_region = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
+			}
+			cholbon_area = { 
+				type = all 
+				country_or_non_sovereign_subject_holds = ROOT 
 			}
 		}
 		effect = {
@@ -891,7 +985,7 @@ qi_missions_5 = {
 		required_missions = { qi_mission_34_kuodaxuegong }
 		provinces_to_highlight = { }
 		trigger = {
-			custom_tooltip = {
+			custom_trigger_tooltip = {
 				tooltip = zhou_advisor_needed_tooltip
 				employed_advisor = { category = ADM skill = 2 }
 				employed_advisor = { category = DIP skill = 2 }
@@ -911,7 +1005,7 @@ qi_missions_5 = {
 		required_missions = { qi_mission_35_lixianzhongshi }
 		provinces_to_highlight = { }
 		trigger = {
-			custom_tooltip = {
+			custom_trigger_tooltip = {
 				tooltip = zhou_advisor_needed_tooltip_two
 				employed_advisor = { category = ADM skill = 4 }
 				employed_advisor = { category = DIP skill = 4 }
@@ -1035,7 +1129,7 @@ qi_missions_6 = {
 			set_country_flag = zhuxiatouxian_Gong
 			add_country_modifier = {
 				name = qi_taigongzhilv
-				duration = -1
+				duration = 9125
 			}
 		}
 	}
@@ -1081,7 +1175,7 @@ qi_missions_6 = {
 	qi_mission_46_roulinnanchu = {
 		icon = missions_china_army
 		#position = 7
-		required_missions = { qi_mission_45_zihaoqiwang }
+		required_missions = { qi_mission_42_hebeixingsheng }
 		provinces_to_highlight = { area = nan_area_south }
 		trigger = {
 			OR = {
@@ -1102,7 +1196,7 @@ qi_missions_6 = {
 	qi_mission_48_fumiexiqin = {
 		icon = missions_china_dashing
 		#position = 9
-		required_missions = { qi_mission_47_jianmiejinguo }
+		required_missions = { qi_mission_46_roulinnanchu }
 		provinces_to_highlight = { area = fufeng_area }
 		trigger = {
 			fufeng_area = { 
@@ -1131,7 +1225,7 @@ qi_missions_7 = {
 	qi_mission_43_nantaozaolu = {
 		icon = missions_china_army
 		#position = 4
-		required_missions = { qi_mission_42_hebeixingsheng }
+		required_missions = {  }
 		provinces_to_highlight = { 
 			OR = {
 				area = xue_area_north 
@@ -1183,7 +1277,7 @@ qi_missions_7 = {
 		required_missions = { qi_mission_44_songweijiechen }
 		provinces_to_highlight = { }
 		trigger = {
-			
+			has_country_flag = zhuxiatouxian_wang
 		}
 		effect = {
 			if = {
@@ -1195,7 +1289,7 @@ qi_missions_7 = {
 				set_country_flag = zhuxiatouxian_wang
 				add_country_modifier = {
 					name = chengwang
-					duration = -1
+					duration = 18250
 				}
 			}
 			else = {
@@ -1235,8 +1329,8 @@ qi_missions_7 = {
 	# 周王让位
 	qi_mission_49_zhouwangrangwei = {
 		icon = missions_china_diplomacy
-		#position = 10
-		required_missions = { qi_mission_46_roulinnanchu qi_mission_47_jianmiejinguo qi_mission_48_fumiexiqin }
+		position = 14
+		required_missions = { qi_mission_46_roulinnanchu qi_mission_47_jianmiejinguo }
 		provinces_to_highlight = { }
 		trigger = {
 			OR = {
@@ -1255,8 +1349,8 @@ qi_missions_7 = {
 	# 号曰东帝
 	qi_mission_50_haoyuedongdi = {
 		icon = missions_china_great
-		#position = 11
-		required_missions = { qi_mission_49_zhouwangrangwei }
+		position = 15
+		required_missions = { qi_mission_49_zhouwangrangwei qi_mission_48_fumiexiqin }
 		provinces_to_highlight = { }
 		trigger = {
 				NOT = {
