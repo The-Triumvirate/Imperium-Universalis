@@ -5067,6 +5067,18 @@ country_event = {
 			who = BII
 			casus_belli = cb_annex
 		}
+		4385 = {
+			add_province_modifier = {
+				name = chu_baipu_gate_buff
+				duration = 1825
+			}
+		}
+		4398 = {
+			add_province_modifier = {
+				name = chu_baipu_gate_buff
+				duration = 1825
+			}
+		}
 		ai_chance = {
 			factor = 98
 		}
@@ -5122,6 +5134,18 @@ country_event = {
 		declare_war_with_cb = {
 			who = BII
 			casus_belli = cb_annex
+		}
+		4385 = {
+			add_province_modifier = {
+				name = chu_baipu_gate_buff
+				duration = 1825
+			}
+		}
+		4398 = {
+			add_province_modifier = {
+				name = chu_baipu_gate_buff
+				duration = 1825
+			}
 		}
 		switch_tag = BII
 		custom_tooltip = chu_baipu_war_one
@@ -16859,7 +16883,7 @@ country_event = {
 	}
 	
 	mean_time_to_happen = {
-		months = 24
+		months = 16
 	}
 
 	option = {
@@ -16875,7 +16899,7 @@ country_event = {
 	}
 	option = {
 		name = "china.278.b"
-		add_prestige = 10
+		add_prestige = 5
 		add_country_modifier = {
 			name = fan_min_praised_mod
 			duration = 3650
@@ -21603,6 +21627,8 @@ country_event = {
 		scholar_advisor = 1
 		is_at_war = no
 		religion = chinese_religion
+		has_regency = no
+		ruler_age = 20
 	}
 
 	mean_time_to_happen = {
@@ -21614,6 +21640,7 @@ country_event = {
 		clr_country_flag = new_estate_guoren_in_power
 		clr_country_flag = has_estate_disaster_flag
 		set_country_flag = gonghe_election_exempt
+		set_country_flag = recent_gonghe_takeover
 		end_disaster = estate_guoren_disaster_new
 		custom_tooltip = guoren_never_disaster.tt
 		change_government = republic
@@ -21869,103 +21896,53 @@ country_event = {
 }
 
 ########################################################################################
-# shu/ba remains isolated till warring states
+# lock in gonghe
 ########################################################################################
 country_event = {
 	id = china.358
-	title = "china.357.t"
-	desc = "china.357.d"
-	picture = city
-	hidden = yes
-	
+	title = "china.358.t"
+	desc = "china.358.d"
+	picture = cloudy_manor
+
 	trigger = {
-		is_part_of_hre = yes
-		is_at_war = yes
-		ai = yes
-		OR = {
-			AND = {
-				is_in_war = {
-					attacker_leader = ROOT
-					defender_leader = SHU
-				}
-				SHU = { ai = yes }
-				
-				#what this should do is make it so if the ONLY neighboring province is one of these (an entry point into sichuan) the war will be ended
-				#if some other province is neighboring - meaning the attacker broke through into sichuan somehow or, more likely, shu/ba/yu broke out of sichuan - then allow the war
-				NOT = {
-					any_owned_province = {
-						any_neighbor_province = {
-							owned_by = SHU
-							NOT = {
-								province_id = 4237
-							}
-							NOT = {
-								province_id = 4242
-							}
-							NOT = {
-								province_id = 4243
-							}
-						}
-					}
-				}
-			}
-			AND = {
-				is_in_war = {
-					attacker_leader = ROOT
-					defender_leader = BAA
-				}
-				BAA = { ai = yes }
-				NOT = {
-					any_owned_province = {
-						any_neighbor_province = {
-							owned_by = BAA
-							NOT = {
-								province_id = 4237
-							}
-							NOT = {
-								province_id = 4242
-							}
-							NOT = {
-								province_id = 4243
-							}
-						}
-					}
-				}
-			}
-			AND = {
-				is_in_war = {
-					attacker_leader = ROOT
-					defender_leader = HNG
-				}
-				HNG = { ai = yes }
-				NOT = {
-					any_owned_province = {
-						any_neighbor_province = {
-							owned_by = HNG
-							NOT = {
-								province_id = 4237
-							}
-							NOT = {
-								province_id = 4242
-							}
-							NOT = {
-								province_id = 4243
-							}
-						}
-					}
-				}
-			}
+		had_country_flag = {
+			flag = recent_gonghe_takeover
+			days = 10950
 		}
+		has_reform = heaven_republic_reform
+	}
+
+	mean_time_to_happen = {
+		months = 24
 	}
 	
 	immediate = {
-		white_peace = SHU
-		white_peace = BAA
-		white_peace = HNG
+		hidden_effect = { clr_country_flag = recent_gonghe_takeover }
 	}
 
 	option = {
-		name = "china.357.a"
-		
+		name = "china.358.a"
+		add_stability = 1
+		add_republican_tradition = 10
+		ai_chance = {
+			factor = 75
+		}
+	}
+	
+	option = {
+		name = "china.358.b"
+		add_stability = -3
+		change_government = monarchy
+		add_government_reform = chinese_feudalism_reform
+		remove_country_modifier = gonghe_election_dunce_heir
+		remove_country_modifier = gonghe_election_tiancai_heir
+		remove_country_modifier = gonghe_election_mil_heir
+		remove_country_modifier = gonghe_election_dip_heir
+		remove_country_modifier = gonghe_election_adm_heir
+		hidden_effect = { country_event = { id = china.88 } }
+		add_legitimacy = -50
+		ai_chance = {
+			factor = 25
+		}
 	}
 }
