@@ -643,7 +643,10 @@ qi_missions_3 = {
 			custom_tooltip = qii_shujunhaigang.tt
 			hidden_effect = {
 				every_owned_province = {
-					limit = { has_port = yes }
+					limit = { 
+						has_port = yes
+						region = qingzhou_china
+					}
 					add_province_modifier = {
 						name = qi_youlianghaigang
 						duration = -1
@@ -969,10 +972,35 @@ qi_missions_5 = {
 			full_idea_group = academy_ideas
 		}
 		effect = {
-			4263 = { 
-				add_great_project = {
-					type = Jixia_academy
-					instant = yes
+			set_country_flag = may_build_jixia
+			
+			#note for future: for some STUPID reason, "add_great_project" checks the build_cost, so if you use that effect on a country which doesn't have enough to money to fufill the cost trigger
+			#then NOTHING will happen, so you'll need to add the cost to treasury then immediately subtract it. i changed the build cost for jixia to 0 so it doesn't matter here, but if alternative build
+			#options are added later, the cost should probably be changed back to 1000 or whatever
+			
+			if = {
+				limit = {
+					4263 = {
+						NOT = {
+							has_great_project = {
+								type = Jixia_academy
+							}
+						}
+					}
+				}
+				4263 = { 
+					add_great_project = {
+						type = Jixia_academy
+						instant = yes
+					}
+				}
+			}
+			else = {
+				4263 = { 
+					add_great_project_tier = {
+						type = Jixia_academy
+						tier = 1
+					}
 				}
 			}
 		}

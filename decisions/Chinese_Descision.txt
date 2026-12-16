@@ -216,6 +216,7 @@ country_decisions = {
 			}
 			NOT = { hre_reform_passed = emperor_gemeinerpfennig }
 			NOT = { hre_reform_passed = emperor_reichskrieg }
+			NOT = { has_ruler_flag = zhuxia_asked_for_tribute }
 		}
 		allow = {
 			OR = {
@@ -225,29 +226,32 @@ country_decisions = {
 					prestige = 50
 				}
 				AND = {
-					imperial_influence = 30
 					is_emperor = yes
+					imperial_influence = 30
 					hre_reform_passed = emperor_reichsregiment
 				}
 				AND = {
+					is_elector = yes
 					prestige = 25
 					is_emperor = no #emperors are also electors
-					is_elector = yes
 					hre_reform_passed = emperor_reichsregiment
 				}
 			}
 			is_at_war = no
+			has_regency = no
 			NOT = { hre_reform_passed = emperor_gemeinerpfennig }
 			NOT = { hre_reform_passed = emperor_reichskrieg }
 		}
 		effect = {
+			set_ruler_flag = zhuxia_asked_for_tribute
 			if = {
 				limit = {
 					is_emperor = yes
 					NOT = { tag = ZHO }
 				}
-				add_imperial_influence = -10
+				add_imperial_influence = -5
 				add_prestige = -15 #for ai factor
+				custom_tooltip = request_bi_emperor.tt
 				hidden_effect = {
 					every_known_country = {
 						limit = {
@@ -266,16 +270,25 @@ country_decisions = {
 					NOT = { tag = ZHO }
 				}
 				add_prestige = -15
-				every_neighbor_country = {
-					limit = {
-						is_part_of_hre = yes
-						NOT = { is_elector = yes }
-						NOT = { is_emperor = yes }
-						NOT = { tag = ZHO }
-						NOT = { is_subject_of = ROOT }
-						is_subject = no
+				custom_tooltip = request_bi_elector.tt
+				hidden_effect = {
+					every_known_country = {
+						limit = {
+							is_part_of_hre = yes
+							NOT = {
+								border_distance = {
+									who = ROOT
+									distance = 50
+								}
+							}
+							NOT = { is_elector = yes }
+							NOT = { is_emperor = yes }
+							NOT = { tag = ZHO }
+							NOT = { is_subject_of = ROOT }
+							is_subject = no
+						}
+						country_event = { id = ShiJian.24 }
 					}
-					country_event = { id = ShiJian.24 }
 				}
 			}
 			if = {
@@ -285,16 +298,24 @@ country_decisions = {
 					NOT = { is_elector = yes }
 				}
 				add_prestige = -15
-				every_neighbor_country = {
-					limit = {
-						is_part_of_hre = yes
-						NOT = { is_elector = yes }
-						NOT = { is_emperor = yes }
-						NOT = { tag = ZHO }
-						NOT = { is_subject_of = ROOT }
-						is_subject = no
+				custom_tooltip = request_bi_zhou.tt
+				hidden_effect = {
+					every_known_country = {
+						limit = {
+							is_part_of_hre = yes
+							NOT = {
+								border_distance = {
+									who = ROOT
+									distance = 70
+								}
+							}
+							NOT = { is_emperor = yes }
+							NOT = { tag = ZHO }
+							NOT = { is_subject_of = ROOT }
+							is_subject = no
+						}
+						country_event = { id = ShiJian.24 }
 					}
-					country_event = { id = ShiJian.24 }
 				}
 			}
 		}
@@ -312,14 +333,14 @@ country_decisions = {
 				factor = 0
 				tag = ZHO
 				NOT = {
-					prestige = 80
+					prestige = 75
 				}
 			}
 			modifier = {
 				factor = 0
 				is_emperor = yes
 				NOT = {
-					imperial_influence = 60
+					imperial_influence = 55
 				}
 			}
 		}
@@ -344,12 +365,11 @@ country_decisions = {
 		allow = {
 			hidden_trigger = { culture_group = chinese_group }
 			absolutism = 10
+			prestige = 20
+			stability = 1
 			is_at_war = no
 			is_subject = no
-			stability = 1
-			prestige = 20
 			legitimacy = 90
-			is_subject = no
 			NOT = { num_of_rebel_armies = 1 }
 			NOT = { num_of_rebel_controlled_provinces = 1 }
 			calc_true_if = {
