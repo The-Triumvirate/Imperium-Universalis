@@ -296,6 +296,10 @@ cb_conquest = {
 
 	prerequisites = {
 		claim = FROM
+		OR = {
+			is_part_of_hre = no
+			FROM = { is_part_of_hre = no }
+		}
 	}
 
 	war_goal = take_claim
@@ -306,9 +310,46 @@ cb_core = {
 
 	prerequisites = {
 		core_claim = FROM
+		OR = {
+			is_part_of_hre = no
+			FROM = { is_part_of_hre = no }
+		}
 	}
 
 	war_goal = take_core
+}
+
+
+# claim cb for hre countries
+cb_conquest_hre = {
+	ai_peace_desire = 10
+	
+	prerequisites = {
+		claim = FROM
+		is_part_of_hre = yes
+	}
+	
+	attacker_disabled_po = {
+		po_become_tributary_state
+	}
+
+	war_goal = take_claim_hre
+}
+
+# core cb for hre countries
+cb_core_hre = {
+	ai_peace_desire = 10
+	
+	prerequisites = {
+		core_claim = FROM
+		is_part_of_hre = yes
+	}
+	
+	attacker_disabled_po = {
+		po_become_tributary_state
+	}
+
+	war_goal = take_core_hre
 }
 
 # Independence War
@@ -1565,10 +1606,7 @@ cb_normal_borderconquest_1 = {
 	}
 	prerequisites = {
 		NOT = { is_subject_of = FROM }
-		OR = {
-			is_neighbor_of = FROM
-			NOT = { border_distance = { who = FROM distance = 70 } }
-		}
+		is_neighbor_of = FROM
 		OR = {
 			is_part_of_hre = no
 			FROM = { is_part_of_hre = no }
@@ -1586,10 +1624,7 @@ cb_normal_borderconquest_2 = {
 	}
 	prerequisites = {
 		NOT = { is_subject_of = FROM }
-		OR = {
-			is_neighbor_of = FROM
-			NOT = { border_distance = { who = FROM distance = 70 } }
-		}
+		is_neighbor_of = FROM
 		OR = {
 			is_part_of_hre = no
 			FROM = { is_part_of_hre = no }
@@ -1607,10 +1642,7 @@ cb_normal_borderconquest_3 = {
 	}
 	prerequisites = {
 		NOT = { is_subject_of = FROM }
-		OR = {
-			is_neighbor_of = FROM
-			NOT = { border_distance = { who = FROM distance = 70 } }
-		}
+		is_neighbor_of = FROM
 		OR = {
 			is_part_of_hre = no
 			FROM = { is_part_of_hre = no }
@@ -1628,10 +1660,7 @@ cb_normal_borderconquest_4 = {
 	}
 	prerequisites = {
 		NOT = { is_subject_of = FROM }
-		OR = {
-			is_neighbor_of = FROM
-			NOT = { border_distance = { who = FROM distance = 70 } }
-		}
+		is_neighbor_of = FROM
 		OR = {
 			is_part_of_hre = no
 			FROM = { is_part_of_hre = no }
@@ -1649,10 +1678,7 @@ cb_normal_borderconquest_5 = {
 	}
 	prerequisites = {
 		NOT = { is_subject_of = FROM }
-		OR = {
-			is_neighbor_of = FROM
-			NOT = { border_distance = { who = FROM distance = 70 } }
-		}
+		is_neighbor_of = FROM
 		OR = {
 			is_part_of_hre = no
 			FROM = { is_part_of_hre = no }
@@ -1670,10 +1696,7 @@ cb_normal_borderconquest_6 = {
 	prerequisites = {
 		MIL = 6
 		NOT = { is_subject_of = FROM }
-		OR = {
-			is_neighbor_of = FROM
-			NOT = { border_distance = { who = FROM distance = 70 } }
-		}
+		is_neighbor_of = FROM
 		OR = {
 			is_part_of_hre = no
 			FROM = { is_part_of_hre = no }
@@ -1684,7 +1707,8 @@ cb_normal_borderconquest_6 = {
 }
 
 cb_hre_small_state_annex = {
-
+	ai_peace_desire = -5
+	
 	prerequisites_self = {
 		is_part_of_hre = yes
 		is_free_or_tributary_trigger = yes
@@ -1709,8 +1733,35 @@ cb_hre_small_state_annex = {
 	war_goal = take_small_state_hre_wargoal
 }
 
-cb_hre_regular_state = {
+cb_hre_small_state_vassalize = {
+	
+	prerequisites_self = {
+		is_part_of_hre = yes
+		is_free_or_tributary_trigger = yes
+	}
+	prerequisites = {
+		is_neighbor_of = FROM
+		NOT = { is_subject_of = FROM }
+		FROM = {
+			is_part_of_hre = yes
+			NOT = { total_development = 30 }
+		}
+		OR = {
+			FROM = { NOT = { tag = ZHO } }
+			NOT = { religion = chinese_religion }
+		}
+	}
+	
+	attacker_disabled_po = {
+		po_become_tributary_state
+	}
 
+	war_goal = vassal_small_state_hre_wargoal
+}
+
+cb_hre_regular_state = {
+	ai_peace_desire = 10
+	
 	prerequisites_self = {
 		is_part_of_hre = yes
 		is_free_or_tributary_trigger = yes
@@ -1915,6 +1966,7 @@ cb_seize_elector = { #deprecated
 }
 jinpartition_cb = {
 	valid_for_subject = no
+	ai_peace_desire = -25
 
 	prerequisites = {
 		always = no
@@ -1939,7 +1991,8 @@ jinpartition_cb = {
 
 minister_field_cb = {
 	valid_for_subject = no
-
+	ai_peace_desire = 5
+	
 	prerequisites = {
 		is_subject_of_type = ministerial_clan
 		FROM = { 
